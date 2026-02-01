@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Post Mockup Generator</title>
+    <style>
+        /* ============================================
+           CSS CUSTOM PROPERTIES - THEMING
+           Customize colors here for each platform
+           ============================================ */
+        :root {
+            /* App UI Colors */
+            --app-bg: #1a1a2e;
+            --app-surface: #16213e;
+            --app-border: #0f3460;
+            --app-text: #eaeaea;
+            --app-text-muted: #a0a0a0;
+            --app-accent: #e94560;
+
+            /* Facebook Light */
+            --fb-light-bg: #F0F2F5;
+            --fb-light-card: #FFFFFF;
+            --fb-light-text: #050505;
+            --fb-light-secondary: #65676B;
+            --fb-light-blue: #1877F2;
+            --fb-light-border: #CED0D4;
+
+            /* Facebook Dark */
+            --fb-dark-bg: #18191A;
+            --fb-dark-card: #242526;
+            --fb-dark-text: #E4E6EB;
+            --fb-dark-secondary: #B0B3B8;
+            --fb-dark-blue: #2D88FF;
+            --fb-dark-border: #3E4042;
+
+            /* Instagram Light */
+            --ig-light-bg: #FAFAFA;
+            --ig-light-card: #FFFFFF;
+            --ig-light-text: #262626;
+            --ig-light-secondary: #8E8E8E;
+            --ig-light-border: #DBDBDB;
+
+            /* Instagram Dark */
+            --ig-dark-bg: #000000;
+            --ig-dark-card: #000000;
+            --ig-dark-text: #FAFAFA;
+            --ig-dark-secondary: #A8A8A8;
+            --ig-dark-border: #262626;
+
+            /* YouTube Light */
+            --yt-light-bg: #F9F9F9;
+            --yt-light-card: #FFFFFF;
+            --yt-light-text: #0F0F0F;
+            --yt-light-secondary: #606060;
+            --yt-light-red: #FF0000;
+            --yt-light-border: #E5E5E5;
+
+            /* YouTube Dark */
+            --yt-dark-bg: #0F0F0F;
+            --yt-dark-card: #212121;
+            --yt-dark-text: #F1F1F1;
+            --yt-dark-secondary: #AAAAAA;
+            --yt-dark-red: #FF0000;
+            --yt-dark-border: #3F3F3F;
+
+            /* TikTok Light */
+            --tt-light-bg: #FFFFFF;
+            --tt-light-card: #FFFFFF;
+            --tt-light-text: #161823;
+            --tt-light-secondary: #75767B;
+            --tt-light-pink: #FE2C55;
+            --tt-light-cyan: #25F4EE;
+            --tt-light-border: #E3E3E4;
+
+            /* TikTok Dark */
+            --tt-dark-bg: #121212;
+            --tt-dark-card: #1F1F1F;
+            --tt-dark-text: #FFFFFF;
+            --tt-dark-secondary: #AAAAAA;
+            --tt-dark-pink: #FE2C55;
+            --tt-dark-cyan: #25F4EE;
+            --tt-dark-border: #2F2F2F;
+
+            /* LinkedIn Light */
+            --li-light-bg: #F4F2EE;
+            --li-light-card: #FFFFFF;
+            --li-light-text: #191919;
+            --li-light-secondary: #666666;
+            --li-light-blue: #0A66C2;
+            --li-light-border: #E0E0E0;
+
+            /* LinkedIn Dark */
+            --li-dark-bg: #1D2226;
+            --li-dark-card: #1D2226;
+            --li-dark-text: #FFFFFF;
+            --li-dark-secondary: #FFFFFFB3;
+            --li-dark-blue: #70B5F9;
+            --li-dark-border: #38434F;
+        }
+
+        /* ============================================
+           BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--app-bg);
+            color: var(--app-text);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ============================================
+           LAYOUT - SIDEBAR & MAIN
+           ============================================ */
+        .sidebar {
+            width: 320px;
+            background: var(--app-surface);
+            border-right: 1px solid var(--app-border);
+            padding: 20px;
+            overflow-y: auto;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .sidebar h1 {
+            font-size: 18px;
+            margin-bottom: 24px;
+            color: var(--app-accent);
+        }
+
+        .main {
+            margin-left: 320px;
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           CONTROL GROUPS
+           ============================================ */
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--app-text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .control-group select,
+        .control-group input[type="text"],
+        .control-group input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--app-bg);
+            border: 1px solid var(--app-border);
+            border-radius: 6px;
+            color: var(--app-text);
+            font-size: 14px;
+        }
+
+        .control-group select:focus,
+        .control-group input:focus {
+            outline: none;
+            border-color: var(--app-accent);
+        }
+
+        .control-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-row > * {
+            flex: 1;
+        }
+
+        /* Toggle Switch */
+        .toggle-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+
+        .toggle-wrapper span {
+            font-size: 14px;
+        }
+
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: var(--app-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .toggle.active {
+            background: var(--app-accent);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.2s;
+        }
+
+        .toggle.active::after {
+            transform: translateX(20px);
+        }
+
+        /* File Upload Button */
+        .upload-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: var(--app-border);
+            border: 1px dashed var(--app-text-muted);
+            border-radius: 6px;
+            color: var(--app-text);
+            font-size: 13px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .upload-btn:hover {
+            background: var(--app-accent);
+            border-color: var(--app-accent);
+        }
+
+        .upload-btn input {
+            display: none;
+        }
+
+        /* Section Divider */
+        .divider {
+            height: 1px;
+            background: var(--app-border);
+            margin: 20px 0;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--app-text);
+        }
+
+        /* ============================================
+           MOCKUP PHONE FRAME
+           ============================================ */
+        .phone-frame {
+            width: 375px;
+            background: #000;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .phone-screen {
+            background: var(--fb-light-bg);
+            border-radius: 32px;
+            overflow: hidden;
+            min-height: 700px;
+        }
+
+        /* ============================================
+           EDITABLE ELEMENTS
+           ============================================ */
+        [contenteditable] {
+            outline: none;
+            cursor: text;
+        }
+
+        [contenteditable]:hover {
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 4px;
+        }
+
+        [contenteditable]:focus {
+            background: rgba(233, 69, 96, 0.15);
+            border-radius: 4px;
+        }
+
+        /* ============================================
+           SHARED POST STYLES
+           ============================================ */
+        .post-container {
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 10px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .avatar-upload {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .post-meta {
+            flex: 1;
+        }
+
+        .username-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .username {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .verified-badge {
+            width: 15px;
+            height: 15px;
+            display: none;
+        }
+
+        .verified-badge.show {
+            display: inline-block;
+        }
+
+        .post-time {
+            font-size: 13px;
+            opacity: 0.6;
+        }
+
+        .sponsored-label {
+            font-size: 12px;
+            display: none;
+        }
+
+        .sponsored-label.show {
+            display: block;
+        }
+
+        /* Post Content Area */
+        .post-content {
+            padding: 0 16px 12px;
+        }
+
+        .post-caption {
+            font-size: 15px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            white-space: pre-wrap;
+        }
+
+        .post-image-wrapper {
+            position: relative;
+            background: #1a1a1a;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .post-image {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .post-image-upload {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            color: #888;
+            font-size: 14px;
+            gap: 10px;
+        }
+
+        .image-placeholder svg {
+            width: 48px;
+            height: 48px;
+            opacity: 0.5;
+        }
+
+        /* Video Overlay */
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            display: none;
+            pointer-events: none;
+        }
+
+        .video-overlay.show {
+            display: block;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 68px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-button svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            margin-left: 4px;
+        }
+
+        .duration-stamp {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .sound-icon {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            width: 28px;
+            height: 28px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sound-icon svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+
+        /* Engagement Bar */
+        .engagement-bar {
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .reactions-count {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .reaction-icons {
+            display: flex;
+        }
+
+        .reaction-icons img,
+        .reaction-icons svg {
+            width: 18px;
+            height: 18px;
+            margin-right: -4px;
+        }
+
+        .comments-shares {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            border-top: 1px solid;
+            border-color: inherit;
+            padding: 4px 8px;
+        }
+
+        .action-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: default;
+        }
+
+        .action-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: none;
+            margin: 0 16px 12px;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+            cursor: default;
+        }
+
+        .cta-button.show {
+            display: block;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            padding: 0 16px 16px;
+            border-top: 1px solid;
+            border-color: inherit;
+        }
+
+        .comment {
+            display: flex;
+            gap: 8px;
+            padding: 10px 0;
+        }
+
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-bubble {
+            background: rgba(128, 128, 128, 0.15);
+            padding: 8px 12px;
+            border-radius: 18px;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        .comment-username {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .comment-text {
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        .comment-meta {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 4px;
+            padding-left: 12px;
+        }
+
+        /* ============================================
+           PLATFORM-SPECIFIC STYLES
+           ============================================ */
+
+        /* Facebook Light */
+        .facebook-post.light {
+            background: var(--fb-light-card);
+            color: var(--fb-light-text);
+        }
+        .facebook-post.light .post-time,
+        .facebook-post.light .sponsored-label { color: var(--fb-light-secondary); }
+        .facebook-post.light .action-buttons { border-color: var(--fb-light-border); }
+        .facebook-post.light .action-btn { color: var(--fb-light-secondary); }
+        .facebook-post.light .comments-section { border-color: var(--fb-light-border); }
+        .facebook-post.light .cta-button {
+            background: var(--fb-light-blue);
+            color: white;
+        }
+
+        /* Facebook Dark */
+        .facebook-post.dark {
+            background: var(--fb-dark-card);
+            color: var(--fb-dark-text);
+        }
+        .facebook-post.dark .post-time,
+        .facebook-post.dark .sponsored-label { color: var(--fb-dark-secondary); }
+        .facebook-post.dark .action-buttons { border-color: var(--fb-dark-border); }
+        .facebook-post.dark .action-btn { color: var(--fb-dark-secondary); }
+        .facebook-post.dark .comments-section { border-color: var(--fb-dark-border); }
+        .facebook-post.dark .cta-button {
+            background: var(--fb-dark-blue);
+            color: white;
+        }
+
+        /* Instagram Light */
+        .instagram-post.light {
+            background: var(--ig-light-card);
+            color: var(--ig-light-text);
+        }
+        .instagram-post.light .post-time { color: var(--ig-light-secondary); }
+        .instagram-post.light .action-buttons { border-color: transparent; }
+        .instagram-post.light .comments-section { border-color: var(--ig-light-border); }
+
+        /* Instagram Dark */
+        .instagram-post.dark {
+            background: var(--ig-dark-card);
+            color: var(--ig-dark-text);
+        }
+        .instagram-post.dark .post-time { color: var(--ig-dark-secondary); }
+        .instagram-post.dark .action-buttons { border-color: transparent; }
+        .instagram-post.dark .comments-section { border-color: var(--ig-dark-border); }
+
+        /* YouTube Light */
+        .youtube-post.light {
+            background: var(--yt-light-card);
+            color: var(--yt-light-text);
+        }
+        .youtube-post.light .post-time { color: var(--yt-light-secondary); }
+        .youtube-post.light .action-buttons { border-color: var(--yt-light-border); }
+        .youtube-post.light .action-btn { color: var(--yt-light-text); }
+
+        /* YouTube Dark */
+        .youtube-post.dark {
+            background: var(--yt-dark-card);
+            color: var(--yt-dark-text);
+        }
+        .youtube-post.dark .post-time { color: var(--yt-dark-secondary); }
+        .youtube-post.dark .action-buttons { border-color: var(--yt-dark-border); }
+        .youtube-post.dark .action-btn { color: var(--yt-dark-text); }
+
+        /* TikTok Light */
+        .tiktok-post.light {
+            background: var(--tt-light-card);
+            color: var(--tt-light-text);
+        }
+        .tiktok-post.light .post-time { color: var(--tt-light-secondary); }
+
+        /* TikTok Dark */
+        .tiktok-post.dark {
+            background: var(--tt-dark-card);
+            color: var(--tt-dark-text);
+        }
+        .tiktok-post.dark .post-time { color: var(--tt-dark-secondary); }
+
+        /* LinkedIn Light */
+        .linkedin-post.light {
+            background: var(--li-light-card);
+            color: var(--li-light-text);
+        }
+        .linkedin-post.light .post-time,
+        .linkedin-post.light .sponsored-label { color: var(--li-light-secondary); }
+        .linkedin-post.light .action-buttons { border-color: var(--li-light-border); }
+        .linkedin-post.light .action-btn { color: var(--li-light-secondary); }
+        .linkedin-post.light .comments-section { border-color: var(--li-light-border); }
+        .linkedin-post.light .cta-button {
+            background: transparent;
+            border: 1px solid var(--li-light-blue);
+            color: var(--li-light-blue);
+        }
+
+        /* LinkedIn Dark */
+        .linkedin-post.dark {
+            background: var(--li-dark-card);
+            color: var(--li-dark-text);
+        }
+        .linkedin-post.dark .post-time,
+        .linkedin-post.dark .sponsored-label { color: var(--li-dark-secondary); }
+        .linkedin-post.dark .action-buttons { border-color: var(--li-dark-border); }
+        .linkedin-post.dark .action-btn { color: var(--li-dark-secondary); }
+        .linkedin-post.dark .comments-section { border-color: var(--li-dark-border); }
+        .linkedin-post.dark .cta-button {
+            background: transparent;
+            border: 1px solid var(--li-dark-blue);
+            color: var(--li-dark-blue);
+        }
+
+        /* ============================================
+           INSTAGRAM REEL / TIKTOK / YOUTUBE SHORT STYLES
+           Full-screen vertical video format
+           ============================================ */
+        .vertical-video-post {
+            position: relative;
+            background: #000;
+            min-height: 700px;
+        }
+
+        .vertical-video-post .post-image-wrapper {
+            min-height: 650px;
+        }
+
+        .vertical-video-post .video-sidebar {
+            position: absolute;
+            right: 12px;
+            bottom: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .video-sidebar-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: white;
+        }
+
+        .video-sidebar-item .icon-wrapper {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-sidebar-item svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .video-sidebar-item span {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .vertical-video-post .bottom-info {
+            position: absolute;
+            bottom: 16px;
+            left: 12px;
+            right: 70px;
+            color: white;
+        }
+
+        .vertical-video-post .username-display {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .vertical-video-post .caption-display {
+            font-size: 14px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .vertical-video-post .music-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .vertical-video-post .music-info svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+
+        .vertical-video-post .profile-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid white;
+            object-fit: cover;
+        }
+
+        /* ============================================
+           LINKEDIN-SPECIFIC STYLES
+           ============================================ */
+        .linkedin-reactions {
+            display: flex;
+            gap: -2px;
+        }
+
+        .linkedin-reactions svg {
+            width: 16px;
+            height: 16px;
+            margin-right: -4px;
+        }
+
+        .linkedin-post .post-header {
+            padding: 12px 16px 8px;
+        }
+
+        .linkedin-post .connection-degree {
+            color: var(--li-light-secondary);
+            font-size: 14px;
+        }
+
+        .linkedin-post.dark .connection-degree {
+            color: var(--li-dark-secondary);
+        }
+
+        /* ============================================
+           PHONE SCREEN THEMING
+           ============================================ */
+        .phone-screen.fb-light { background: var(--fb-light-bg); }
+        .phone-screen.fb-dark { background: var(--fb-dark-bg); }
+        .phone-screen.ig-light { background: var(--ig-light-bg); }
+        .phone-screen.ig-dark { background: var(--ig-dark-bg); }
+        .phone-screen.yt-light { background: var(--yt-light-bg); }
+        .phone-screen.yt-dark { background: var(--yt-dark-bg); }
+        .phone-screen.tt-light { background: var(--tt-light-bg); }
+        .phone-screen.tt-dark { background: var(--tt-dark-bg); }
+        .phone-screen.li-light { background: var(--li-light-bg); }
+        .phone-screen.li-dark { background: var(--li-dark-bg); }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .hidden { display: none !important; }
+        .mt-2 { margin-top: 8px; }
+        .text-sm { font-size: 12px; }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         SIDEBAR CONTROLS
+         ============================================ -->
+    <aside class="sidebar">
+        <h1>📱 Social Mockup</h1>
+
+        <!-- Platform Selection -->
+        <div class="control-group">
+            <label>Platform</label>
+            <select id="platformSelect">
+                <option value="facebook">Facebook Post</option>
+                <option value="instagram">Instagram Post</option>
+                <option value="instagram-reel">Instagram Reel</option>
+                <option value="youtube-short">YouTube Short</option>
+                <option value="youtube">YouTube Video Post</option>
+                <option value="tiktok">TikTok Post</option>
+                <option value="linkedin">LinkedIn Post</option>
+            </select>
+        </div>
+
+        <!-- Theme Toggle -->
+        <div class="control-group">
+            <div class="toggle-wrapper">
+                <span>Dark Mode</span>
+                <div class="toggle" id="darkModeToggle"></div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Profile Section -->
+        <div class="section-title">Profile</div>
+
+        <div class="control-group">
+            <label>Avatar</label>
+            <label class="upload-btn">
+                Upload Avatar
+                <input type="file" id="avatarUpload" accept="image/*">
+            </label>
+        </div>
+
+        <div class="control-group">
+            <label>Username</label>
+            <input type="text" id="usernameInput" value="username" placeholder="Enter username">
+        </div>
+
+        <div class="control-group">
+            <div class="toggle-wrapper">
+                <span>Verified Badge</span>
+                <div class="toggle" id="verifiedToggle"></div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Sponsored Options -->
+        <div class="section-title">Sponsored</div>
+
+        <div class="control-group">
+            <div class="toggle-wrapper">
+                <span>Sponsored Post</span>
+                <div class="toggle" id="sponsoredToggle"></div>
+            </div>
+        </div>
+
+        <div class="control-group" id="ctaGroup" style="display: none;">
+            <label>Call to Action</label>
+            <select id="ctaSelect">
+                <option value="Shop Now">Shop Now</option>
+                <option value="Learn More">Learn More</option>
+                <option value="Sign Up">Sign Up</option>
+                <option value="Book Now">Book Now</option>
+                <option value="Contact Us">Contact Us</option>
+                <option value="Download">Download</option>
+            </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Content -->
+        <div class="section-title">Content</div>
+
+        <div class="control-group">
+            <label>Post Image/Video Thumbnail</label>
+            <label class="upload-btn">
+                Upload Image
+                <input type="file" id="postImageUpload" accept="image/*">
+            </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Engagement Metrics -->
+        <div class="section-title">Engagement</div>
+
+        <div class="control-group">
+            <div class="control-row">
+                <div>
+                    <label>Likes</label>
+                    <input type="number" id="likesInput" value="1234" min="0">
+                </div>
+                <div>
+                    <label>Comments</label>
+                    <input type="number" id="commentsInput" value="56" min="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>Shares</label>
+            <input type="number" id="sharesInput" value="12" min="0">
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Video Options (for Reels/Shorts/TikTok) -->
+        <div class="section-title" id="videoOptionsTitle" style="display: none;">Video Options</div>
+
+        <div class="control-group" id="durationGroup" style="display: none;">
+            <label>Duration (seconds)</label>
+            <input type="number" id="durationInput" value="15" min="1" max="180">
+        </div>
+    </aside>
+
+    <!-- ============================================
+         MAIN PREVIEW AREA
+         ============================================ -->
+    <main class="main">
+        <div class="phone-frame">
+            <div class="phone-screen fb-light" id="phoneScreen">
+                <!-- Post content will be rendered here by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================
+         JAVASCRIPT - APP LOGIC
+         ============================================ -->
+    <script>
+        /* ============================================
+           CONFIGURATION & STATE
+           Customize default values and platform specs here
+           ============================================ */
+        const state = {
+            platform: 'facebook',
+            darkMode: false,
+            verified: false,
+            sponsored: false,
+            cta: 'Shop Now',
+            username: 'username',
+            avatarSrc: null,
+            postImageSrc: null,
+            caption: 'Click here to edit your post caption. This is sample text that you can customize.',
+            likes: 1234,
+            comments: 56,
+            shares: 12,
+            duration: 15,
+            comment1Username: 'user1',
+            comment1Text: 'Great post! 🔥',
+            comment2Username: 'user2',
+            comment2Text: 'Love this! ❤️'
+        };
+
+        /* Platform-specific aspect ratios (width:height as decimal)
+           Used for auto-cropping uploaded images */
+        const aspectRatios = {
+            'facebook': 1.91,      // 1.91:1 landscape or 1:1
+            'instagram': 0.8,      // 4:5 portrait (1080x1350)
+            'instagram-reel': 0.5625, // 9:16 vertical
+            'youtube-short': 0.5625,  // 9:16 vertical
+            'youtube': 1.78,       // 16:9 landscape
+            'tiktok': 0.5625,      // 9:16 vertical
+            'linkedin': 1.91       // 1.91:1 landscape
+        };
+
+        /* Platform display names */
+        const platformNames = {
+            'facebook': 'Facebook',
+            'instagram': 'Instagram',
+            'instagram-reel': 'Instagram Reel',
+            'youtube-short': 'YouTube Short',
+            'youtube': 'YouTube',
+            'tiktok': 'TikTok',
+            'linkedin': 'LinkedIn'
+        };
+
+        /* Check if platform is vertical video format */
+        const isVerticalVideo = (platform) =>
+            ['instagram-reel', 'youtube-short', 'tiktok'].includes(platform);
+
+        /* ============================================
+           SVG ICONS - Embedded for self-contained file
+           ============================================ */
+        const icons = {
+            // Verification badges per platform
+            facebookVerified: `<svg viewBox="0 0 16 16" fill="#1877F2"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>`,
+
+            instagramVerified: `<svg viewBox="0 0 40 40" fill="#3897F0"><path d="M19.998 3.094L14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094zm7.415 11.225l2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18z" fill-rule="evenodd"/></svg>`,
+
+            youtubeVerified: `<svg viewBox="0 0 24 24" fill="#606060"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`,
+
+            tiktokVerified: `<svg viewBox="0 0 20 20" fill="#20D5EC"><path d="M10 0a10 10 0 1 0 10 10A10 10 0 0 0 10 0zm4.85 7.65l-5.5 5.5a.67.67 0 0 1-.95 0l-2.75-2.75a.67.67 0 0 1 .95-.95l2.27 2.28 5-5a.67.67 0 0 1 .95.95z"/></svg>`,
+
+            linkedinVerified: `<svg viewBox="0 0 16 16" fill="#0A66C2"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm-.25 12.5L4 8.75l1.06-1.06 2.69 2.69 4.69-4.69L13.5 6.75l-5.75 5.75z"/></svg>`,
+
+            // Facebook reactions
+            fbLike: `<svg viewBox="0 0 16 16"><defs><linearGradient id="fbLikeGrad" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#18AFFF"/><stop offset="100%" stop-color="#0062DF"/></linearGradient></defs><circle cx="8" cy="8" r="8" fill="url(#fbLikeGrad)"/><path fill="#FFF" d="M12.162 7.338c.176.123.338.245.338.674 0 .43-.229.604-.474.725a.73.73 0 0 1 .089.546c-.077.344-.392.611-.672.69.121.194.159.385.015.62-.185.295-.346.407-1.058.407H7.5c-.988 0-1.5-.546-1.5-1V7.665c0-1.23 1.467-2.275 1.467-3.13L7.361 3.47c-.005-.065.008-.224.058-.27.08-.079.301-.2.635-.2.218 0 .363.041.534.123.581.277.732.978.732 1.542 0 .271-.414 1.083-.47 1.364 0 0 .867-.192 1.879-.199 1.061-.006 1.749.19 1.749.842 0 .261-.219.523-.316.666z"/></svg>`,
+
+            fbLove: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#F33E58"/><path fill="#FFF" d="M10.473 4C8.275 4 8 5.824 8 5.824S7.726 4 5.528 4c-1.542 0-2.99 1.14-2.528 3.352.654 3.132 5 5.648 5 5.648s4.346-2.516 5-5.648C13.462 5.14 12.014 4 10.473 4z"/></svg>`,
+
+            fbHaha: `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#FFDA6A"/><path fill="#000" fill-opacity=".6" d="M12 8.5c0 2.28-1.79 4-4 4-2.21 0-4-1.72-4-4 0-.37.52-.5.79-.27.73.6 1.88 1.02 3.21 1.02s2.48-.42 3.21-1.02c.27-.23.79-.1.79.27zM6.5 6.5C6.5 7.33 6.16 8 5.5 8s-1-.67-1-1.5.34-1.5 1-1.5 1 .67 1 1.5zm5 0c0 .83-.34 1.5-1 1.5s-1-.67-1-1.5.34-1.5 1-1.5 1 .67 1 1.5z"/></svg>`,
+
+            // Generic action icons
+            like: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>`,
+
+            comment: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+
+            share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16,6 12,2 8,6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`,
+
+            heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+
+            heartFilled: `<svg viewBox="0 0 24 24" fill="#FF3040"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+
+            bookmark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+
+            send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>`,
+
+            moreHoriz: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`,
+
+            play: `<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" fill="white"/></svg>`,
+
+            music: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`,
+
+            sound: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>`,
+
+            upload: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+
+            // LinkedIn reactions
+            liLike: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#378FE9"/><path fill="#FFF" d="M8 10h2v8H8v-8zm1-1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm7.5 1h-2.5c0-.56-.94-1-1.5-1-1.1 0-2 .67-2 1.5V18h2v-4.5c0-.28.22-.5.5-.5h1c.28 0 .5.22.5.5V18h2v-8z" transform="scale(0.6) translate(7,7)"/><path fill="#FFF" d="M7.5 6.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0zm10.06 3.566c.14.09.266.2.378.322A2.21 2.21 0 0 1 18.5 12c0 .334-.074.652-.206.936a2.137 2.137 0 0 1 .004 1.985c.131.284.203.6.202.936a2.2 2.2 0 0 1-.555 1.46 1.586 1.586 0 0 1-.503 1.59c-.37.32-.854.478-1.442.478h-2.5a6.728 6.728 0 0 1-2.407-.454A5.673 5.673 0 0 1 10 18.39V12.5a.5.5 0 0 1 .5-.5c.157 0 .306-.032.442-.09A2.206 2.206 0 0 0 12.5 9.5V7.25a1.25 1.25 0 1 1 2.5 0V10c0 .184.1.35.256.437z" transform="translate(-1.5, -1)"/></svg>`,
+
+            liCelebrate: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#44712E"/><path fill="#FFF" d="M12 5.5c-.3 0-.5.2-.5.5v2c0 .3.2.5.5.5s.5-.2.5-.5V6c0-.3-.2-.5-.5-.5zm4.3 1.8c-.2-.2-.5-.2-.7 0l-1.4 1.4c-.2.2-.2.5 0 .7.2.2.5.2.7 0l1.4-1.4c.2-.2.2-.5 0-.7zm-8.6 0c-.2.2-.2.5 0 .7l1.4 1.4c.2.2.5.2.7 0 .2-.2.2-.5 0-.7L8.4 7.3c-.2-.2-.5-.2-.7 0zM12 9c-1.7 0-3 1.3-3 3v5c0 .6.4 1 1 1h4c.6 0 1-.4 1-1v-5c0-1.7-1.3-3-3-3z"/></svg>`,
+
+            liSupport: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#715E86"/><path fill="#FFF" d="M12 6c-2.8 0-5 2.2-5 5 0 1.4.6 2.7 1.5 3.6L12 18l3.5-3.4c.9-.9 1.5-2.2 1.5-3.6 0-2.8-2.2-5-5-5zm0 2c.6 0 1 .4 1 1v3h-2V9c0-.6.4-1 1-1zm0 6c-.6 0-1-.4-1-1h2c0 .6-.4 1-1 1z"/></svg>`,
+
+            liLove: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#D0454C"/><path fill="#FFF" d="M12 7.8c-1.1-1.2-2.9-1.4-4.1-.3-1.3 1.1-1.4 3-.4 4.3L12 17l4.5-5.2c1-1.3.9-3.2-.4-4.3-1.2-1.1-3-.9-4.1.3z"/></svg>`,
+
+            liInsightful: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#F5BB5C"/><path fill="#FFF" d="M12 6c-2.2 0-4 1.8-4 4 0 1.5.8 2.7 2 3.4V15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1v-1.6c1.2-.7 2-1.9 2-3.4 0-2.2-1.8-4-4-4zm-1 11h2v1h-2v-1z"/></svg>`,
+
+            liFunny: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2977C9"/><circle cx="9" cy="10" r="1.5" fill="#FFF"/><circle cx="15" cy="10" r="1.5" fill="#FFF"/><path fill="#FFF" d="M12 17c2.2 0 4-1.3 4-3H8c0 1.7 1.8 3 4 3z"/></svg>`,
+
+            // Repost/Share
+            repost: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`
+        };
+
+        /* ============================================
+           NUMBER FORMATTING
+           Converts numbers to K/M format per platform conventions
+           ============================================ */
+        function formatNumber(num, platform = 'facebook') {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+            }
+            if (num >= 10000) {
+                return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+            }
+            if (num >= 1000) {
+                // Some platforms show 1,234 vs 1.2K
+                if (['linkedin', 'facebook'].includes(platform)) {
+                    return num.toLocaleString();
+                }
+                return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+            }
+            return num.toString();
+        }
+
+        /* Format duration as MM:SS */
+        function formatDuration(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        /* ============================================
+           GET VERIFICATION BADGE FOR PLATFORM
+           ============================================ */
+        function getVerifiedBadge(platform) {
+            switch(platform) {
+                case 'facebook': return icons.facebookVerified;
+                case 'instagram':
+                case 'instagram-reel': return icons.instagramVerified;
+                case 'youtube':
+                case 'youtube-short': return icons.youtubeVerified;
+                case 'tiktok': return icons.tiktokVerified;
+                case 'linkedin': return icons.linkedinVerified;
+                default: return icons.facebookVerified;
+            }
+        }
+
+        /* ============================================
+           RENDER FUNCTIONS - Platform Templates
+           Each platform has its own render function for accuracy
+           ============================================ */
+
+        /* Facebook Post Template */
+        function renderFacebookPost() {
+            const mode = state.darkMode ? 'dark' : 'light';
+            const avatarSrc = state.avatarSrc || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#ddd" width="40" height="40"/><circle cx="20" cy="16" r="8" fill="#aaa"/><ellipse cx="20" cy="36" rx="12" ry="10" fill="#aaa"/></svg>');
+
+            return `
+                <div class="facebook-post post-container ${mode}">
+                    <div class="post-header">
+                        <div class="avatar-wrapper">
+                            <img src="${avatarSrc}" alt="Avatar" class="avatar" id="avatarImg">
+                            <input type="file" class="avatar-upload" accept="image/*" onchange="handleAvatarUpload(event)">
+                        </div>
+                        <div class="post-meta">
+                            <div class="username-row">
+                                <span class="username" contenteditable="true" onblur="state.username = this.textContent">${state.username}</span>
+                                <span class="verified-badge ${state.verified ? 'show' : ''}">${icons.facebookVerified}</span>
+                            </div>
+                            <div class="post-time">
+                                Just now · <span class="sponsored-label ${state.sponsored ? 'show' : ''}">Sponsored · </span>🌐
+                            </div>
+                        </div>
+                        <div style="cursor:pointer">${icons.moreHoriz}</div>
+                    </div>
+
+                    <div class="post-content">
+                        <div class="post-caption" contenteditable="true" onblur="state.caption = this.textContent">${state.caption}</div>
+                    </div>
+
+                    <div class="post-image-wrapper" style="aspect-ratio: 1.91/1;">
+                        ${state.postImageSrc
+                            ? `<img src="${state.postImageSrc}" alt="Post image" class="post-image" style="aspect-ratio: 1.91/1;">`
+                            : `<div class="image-placeholder">${icons.upload}<span>Click to upload image</span></div>`
+                        }
+                        <input type="file" class="post-image-upload" accept="image/*" onchange="handlePostImageUpload(event)">
+                    </div>
+
+                    <div class="cta-button ${state.sponsored ? 'show' : ''}">${state.cta}</div>
+
+                    <div class="engagement-bar">
+                        <div class="reactions-count">
+                            <div class="reaction-icons">
+                                ${icons.fbLike}
+                                ${icons.fbLove}
+                                ${icons.fbHaha}
+                            </div>
+                            <span>${formatNumber(state.likes, 'facebook')}</span>
+                        </div>
+                        <div class="comments-shares">
+                            <span>${formatNumber(state.comments, 'facebook')} comments</span>
+                            <span>${formatNumber(state.shares, 'facebook')} shares</span>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <div class="action-btn">${icons.like} Like</div>
+                        <div class="action-btn">${icons.comment} Comment</div>
+                        <div class="action-btn">${icons.share} Share</div>
+                    </div>
+
+                    <div class="comments-section">
+                        ${renderComments('facebook')}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* Instagram Feed Post Template */
+        function renderInstagramPost() {
+            const mode = state.darkMode ? 'dark' : 'light';
+            const avatarSrc = state.avatarSrc || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#ddd" width="40" height="40"/><circle cx="20" cy="16" r="8" fill="#aaa"/><ellipse cx="20" cy="36" rx="12" ry="10" fill="#aaa"/></svg>');
+
+            return `
+                <div class="instagram-post post-container ${mode}">
+                    <div class="post-header">
+                        <div class="avatar-wrapper" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); padding: 2px; border-radius: 50%;">
+                            <img src="${avatarSrc}" alt="Avatar" class="avatar" id="avatarImg" style="border: 2px solid ${mode === 'dark' ? '#000' : '#fff'};">
+                            <input type="file" class="avatar-upload" accept="image/*" onchange="handleAvatarUpload(event)">
+                        </div>
+                        <div class="post-meta">
+                            <div class="username-row">
+                                <span class="username" contenteditable="true" onblur="state.username = this.textContent" style="font-size: 14px;">${state.username}</span>
+                                <span class="verified-badge ${state.verified ? 'show' : ''}" style="width: 12px; height: 12px;">${icons.instagramVerified}</span>
+                            </div>
+                            <div class="post-time" style="font-size: 12px;">
+                                ${state.sponsored ? 'Sponsored' : 'Original audio'}
+                            </div>
+                        </div>
+                        <div style="cursor:pointer">${icons.moreHoriz}</div>
+                    </div>
+
+                    <div class="post-image-wrapper" style="aspect-ratio: 4/5;">
+                        ${state.postImageSrc
+                            ? `<img src="${state.postImageSrc}" alt="Post image" class="post-image" style="aspect-ratio: 4/5;">`
+                            : `<div class="image-placeholder">${icons.upload}<span>Click to upload image</span></div>`
+                        }
+                        <input type="file" class="post-image-upload" accept="image/*" onchange="handlePostImageUpload(event)">
+                    </div>
+
+                    <div class="action-buttons" style="justify-content: space-between; padding: 12px 16px; border: none;">
+                        <div style="display: flex; gap: 16px;">
+                            <span style="cursor: pointer;">${icons.heartFilled}</span>
+                            <span style="cursor: pointer;">${icons.comment}</span>
+                            <span style="cursor: pointer;">${icons.send}</span>
+                        </div>
+                        <span style="cursor: pointer;">${icons.bookmark}</span>
+                    </div>
+
+                    <div style="padding: 0 16px;">
+                        <div style="font-weight: 600; font-size: 14px; margin-bottom: 8px;">${formatNumber(state.likes, 'instagram')} likes</div>
+                        <div style="font-size: 14px; line-height: 1.4;">
+                            <span style="font-weight: 600;">${state.username}</span>
+                            <span class="post-caption" contenteditable="true" onblur="state.caption = this.textContent" style="display: inline;"> ${state.caption}</span>
+                        </div>
+                        <div style="font-size: 14px; opacity: 0.6; margin-top: 8px;">View all ${formatNumber(state.comments, 'instagram')} comments</div>
+                    </div>
+
+                    <div class="comments-section" style="border: none; padding-top: 8px;">
+                        ${renderInstagramComments()}
+                    </div>
+
+                    <div style="padding: 0 16px 16px; font-size: 11px; opacity: 0.5; text-transform: uppercase;">Just now</div>
+                </div>
+            `;
+        }
+
+        /* Instagram Reel Template */
+        function renderInstagramReel() {
+            const avatarSrc = state.avatarSrc || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#333" width="40" height="40"/><circle cx="20" cy="16" r="8" fill="#666"/><ellipse cx="20" cy="36" rx="12" ry="10" fill="#666"/></svg>');
+
+            return `
+                <div class="vertical-video-post">
+                    <div class="post-image-wrapper" style="aspect-ratio: 9/16; min-height: 667px;">
+                        ${state.postImageSrc
+                            ? `<img src="${state.postImageSrc}" alt="Reel thumbnail" class="post-image" style="aspect-ratio: 9/16; min-height: 667px;">`
+                            : `<div class="image-placeholder" style="min-height: 667px; background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);">${icons.upload}<span style="color: #fff;">Click to upload video thumbnail</span></div>`
+                        }
+                        <input type="file" class="post-image-upload" accept="image/*" onchange="handlePostImageUpload(event)">
+
+                        <div class="video-overlay show">
+                            <div class="play-button">${icons.play}</div>
+                        </div>
+                    </div>
+
+                    <div class="video-sidebar">
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.heartFilled}</div>
+                            <span contenteditable="true" onblur="state.likes = parseInt(this.textContent) || 0; render();">${formatNumber(state.likes)}</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.comment}</div>
+                            <span>${formatNumber(state.comments)}</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.send}</div>
+                            <span>${formatNumber(state.shares)}</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.moreHoriz}</div>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <img src="${avatarSrc}" class="profile-avatar" style="width: 36px; height: 36px;">
+                        </div>
+                    </div>
+
+                    <div class="bottom-info">
+                        <div class="username-display">
+                            <span contenteditable="true" onblur="state.username = this.textContent">${state.username}</span>
+                            <span class="verified-badge ${state.verified ? 'show' : ''}" style="width: 14px; height: 14px;">${icons.instagramVerified}</span>
+                            <button style="background: transparent; border: 1px solid white; color: white; padding: 4px 12px; border-radius: 8px; font-size: 13px; margin-left: 8px;">Follow</button>
+                        </div>
+                        <div class="caption-display" contenteditable="true" onblur="state.caption = this.textContent">${state.caption}</div>
+                        <div class="music-info">
+                            ${icons.music}
+                            <span>Original audio</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* YouTube Short Template */
+        function renderYouTubeShort() {
+            const avatarSrc = state.avatarSrc || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#333" width="40" height="40"/><circle cx="20" cy="16" r="8" fill="#666"/><ellipse cx="20" cy="36" rx="12" ry="10" fill="#666"/></svg>');
+
+            return `
+                <div class="vertical-video-post">
+                    <div class="post-image-wrapper" style="aspect-ratio: 9/16; min-height: 667px;">
+                        ${state.postImageSrc
+                            ? `<img src="${state.postImageSrc}" alt="Short thumbnail" class="post-image" style="aspect-ratio: 9/16; min-height: 667px;">`
+                            : `<div class="image-placeholder" style="min-height: 667px; background: #0f0f0f;">${icons.upload}<span style="color: #fff;">Click to upload video thumbnail</span></div>`
+                        }
+                        <input type="file" class="post-image-upload" accept="image/*" onchange="handlePostImageUpload(event)">
+
+                        <div class="video-overlay show">
+                            <div class="duration-stamp">${formatDuration(state.duration)}</div>
+                        </div>
+                    </div>
+
+                    <div class="video-sidebar">
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">
+                                <svg viewBox="0 0 24 24" fill="white"><path d="M18.77,11h-4.23l1.52-4.94C16.38,5.03,15.54,4,14.38,4c-0.58,0-1.14,0.24-1.52,0.65L7,11H3v10h4h1h9.43 c1.06,0,1.98-0.67,2.19-1.61l1.34-6C21.23,12.15,20.18,11,18.77,11z"/></svg>
+                            </div>
+                            <span>${formatNumber(state.likes)}</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">
+                                <svg viewBox="0 0 24 24" fill="white"><path d="M18.77,11h-4.23l1.52-4.94C16.38,5.03,15.54,4,14.38,4c-0.58,0-1.14,0.24-1.52,0.65L7,11H3v10h4h1h9.43 c1.06,0,1.98-0.67,2.19-1.61l1.34-6C21.23,12.15,20.18,11,18.77,11z" transform="rotate(180 12 12)"/></svg>
+                            </div>
+                            <span>Dislike</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.comment}</div>
+                            <span>${formatNumber(state.comments)}</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.share}</div>
+                            <span>Share</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.moreHoriz}</div>
+                        </div>
+                        <div class="video-sidebar-item" style="margin-top: 8px;">
+                            <img src="${avatarSrc}" class="profile-avatar" style="width: 40px; height: 40px; border-radius: 4px;">
+                        </div>
+                    </div>
+
+                    <div class="bottom-info">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                            <span style="font-size: 13px; font-weight: 500;">@<span contenteditable="true" onblur="state.username = this.textContent">${state.username}</span></span>
+                            <span class="verified-badge ${state.verified ? 'show' : ''}" style="width: 14px; height: 14px;">${icons.youtubeVerified}</span>
+                            <button style="background: white; color: black; border: none; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 500;">Subscribe</button>
+                        </div>
+                        <div class="caption-display" contenteditable="true" onblur="state.caption = this.textContent">${state.caption}</div>
+                        <div class="music-info">
+                            ${icons.music}
+                            <span>Original sound</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* YouTube Video Post Template */
+        function renderYouTubePost() {
+            const mode = state.darkMode ? 'dark' : 'light';
+            const avatarSrc = state.avatarSrc || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#ddd" width="40" height="40"/><circle cx="20" cy="16" r="8" fill="#aaa"/><ellipse cx="20" cy="36" rx="12" ry="10" fill="#aaa"/></svg>');
+
+            return `
+                <div class="youtube-post post-container ${mode}">
+                    <div class="post-image-wrapper" style="aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; margin: 12px;">
+                        ${state.postImageSrc
+                            ? `<img src="${state.postImageSrc}" alt="Video thumbnail" class="post-image" style="aspect-ratio: 16/9;">`
+                            : `<div class="image-placeholder">${icons.upload}<span>Click to upload thumbnail</span></div>`
+                        }
+                        <input type="file" class="post-image-upload" accept="image/*" onchange="handlePostImageUpload(event)">
+
+                        <div class="video-overlay show">
+                            <div class="play-button" style="background: rgba(0,0,0,0.8);">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <div class="duration-stamp">${formatDuration(state.duration)}</div>
+                        </div>
+                    </div>
+
+                    <div class="post-header" style="padding-top: 4px;">
+                        <div class="avatar-wrapper">
+                            <img src="${avatarSrc}" alt="Avatar" class="avatar" id="avatarImg" style="width: 36px; height: 36px;">
+                            <input type="file" class="avatar-upload" accept="image/*" onchange="handleAvatarUpload(event)">
+                        </div>
+                        <div class="post-meta" style="flex: 1;">
+                            <div class="post-caption" contenteditable="true" onblur="state.caption = this.textContent" style="font-size: 14px; font-weight: 500; margin-bottom: 4px; line-height: 1.3;">${state.caption}</div>
+                            <div style="font-size: 12px; opacity: 0.7;">
+                                <span class="username" contenteditable="true" onblur="state.username = this.textContent">${state.username}</span>
+                                <span class="verified-badge ${state.verified ? 'show' : ''}" style="width: 12px; height: 12px; vertical-align: middle;">${icons.youtubeVerified}</span>
+                                · ${formatNumber(state.likes)} views · Just now
+                            </div>
+                        </div>
+                        <div style="cursor:pointer">${icons.moreHoriz}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* TikTok Post Template */
+        function renderTikTokPost() {
+            const avatarSrc = state.avatarSrc || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#333" width="40" height="40"/><circle cx="20" cy="16" r="8" fill="#666"/><ellipse cx="20" cy="36" rx="12" ry="10" fill="#666"/></svg>');
+
+            return `
+                <div class="vertical-video-post">
+                    <div class="post-image-wrapper" style="aspect-ratio: 9/16; min-height: 667px;">
+                        ${state.postImageSrc
+                            ? `<img src="${state.postImageSrc}" alt="TikTok thumbnail" class="post-image" style="aspect-ratio: 9/16; min-height: 667px;">`
+                            : `<div class="image-placeholder" style="min-height: 667px; background: #121212;">${icons.upload}<span style="color: #fff;">Click to upload video thumbnail</span></div>`
+                        }
+                        <input type="file" class="post-image-upload" accept="image/*" onchange="handlePostImageUpload(event)">
+
+                        <div class="video-overlay show">
+                            <div class="play-button">${icons.play}</div>
+                        </div>
+                    </div>
+
+                    <div class="video-sidebar">
+                        <div class="video-sidebar-item">
+                            <div class="avatar-wrapper" style="position: relative;">
+                                <img src="${avatarSrc}" class="profile-avatar" style="width: 48px; height: 48px;">
+                                <input type="file" class="avatar-upload" accept="image/*" onchange="handleAvatarUpload(event)" style="position: absolute; inset: 0; opacity: 0; cursor: pointer;">
+                            </div>
+                            <div style="width: 20px; height: 20px; background: #FE2C55; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: -10px; border: 2px solid #121212;">
+                                <svg viewBox="0 0 24 24" width="12" height="12" fill="white"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="3"/></svg>
+                            </div>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">
+                                <svg viewBox="0 0 24 24" fill="white"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            </div>
+                            <span>${formatNumber(state.likes)}</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.comment}</div>
+                            <span>${formatNumber(state.comments)}</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.bookmark}</div>
+                            <span>${formatNumber(Math.floor(state.shares * 2))}</span>
+                        </div>
+                        <div class="video-sidebar-item">
+                            <div class="icon-wrapper">${icons.share}</div>
+                            <span>${formatNumber(state.shares)}</span>
+                        </div>
+                        <div class="video-sidebar-item" style="margin-top: 8px;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid white; overflow: hidden; animation: spin 4s linear infinite;">
+                                <img src="${avatarSrc}" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bottom-info">
+                        <div class="username-display">
+                            <span>@<span contenteditable="true" onblur="state.username = this.textContent">${state.username}</span></span>
+                            <span class="verified-badge ${state.verified ? 'show' : ''}" style="width: 14px; height: 14px;">${icons.tiktokVerified}</span>
+                        </div>
+                        <div class="caption-display" contenteditable="true" onblur="state.caption = this.textContent">${state.caption}</div>
+                        <div class="music-info">
+                            ${icons.music}
+                            <span style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Original sound - ${state.username}</span>
+                        </div>
+                    </div>
+                </div>
+                <style>
+                    @keyframes spin {
+                        from { transform: rotate(0deg); }
+                        to { transform: rotate(360deg); }
+                    }
+                </style>
+            `;
+        }
+
+        /* LinkedIn Post Template */
+        function renderLinkedInPost() {
+            const mode = state.darkMode ? 'dark' : 'light';
+            const avatarSrc = state.avatarSrc || 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect fill="#ddd" width="40" height="40"/><circle cx="20" cy="16" r="8" fill="#aaa"/><ellipse cx="20" cy="36" rx="12" ry="10" fill="#aaa"/></svg>');
+
+            return `
+                <div class="linkedin-post post-container ${mode}">
+                    <div class="post-header">
+                        <div class="avatar-wrapper">
+                            <img src="${avatarSrc}" alt="Avatar" class="avatar" id="avatarImg" style="border-radius: 50%;">
+                            <input type="file" class="avatar-upload" accept="image/*" onchange="handleAvatarUpload(event)">
+                        </div>
+                        <div class="post-meta" style="flex: 1;">
+                            <div class="username-row">
+                                <span class="username" contenteditable="true" onblur="state.username = this.textContent" style="font-size: 14px;">${state.username}</span>
+                                <span class="verified-badge ${state.verified ? 'show' : ''}" style="width: 14px; height: 14px;">${icons.linkedinVerified}</span>
+                                <span class="connection-degree"> • 1st</span>
+                            </div>
+                            <div class="post-time" style="font-size: 12px;">Software Engineer at Company</div>
+                            <div class="post-time" style="font-size: 12px;">
+                                Just now • 🌐
+                                <span class="sponsored-label ${state.sponsored ? 'show' : ''}" style="display: ${state.sponsored ? 'inline' : 'none'}"> • Promoted</span>
+                            </div>
+                        </div>
+                        <div style="cursor:pointer">${icons.moreHoriz}</div>
+                    </div>
+
+                    <div class="post-content">
+                        <div class="post-caption" contenteditable="true" onblur="state.caption = this.textContent">${state.caption}</div>
+                    </div>
+
+                    <div class="post-image-wrapper" style="aspect-ratio: 1.91/1;">
+                        ${state.postImageSrc
+                            ? `<img src="${state.postImageSrc}" alt="Post image" class="post-image" style="aspect-ratio: 1.91/1;">`
+                            : `<div class="image-placeholder">${icons.upload}<span>Click to upload image</span></div>`
+                        }
+                        <input type="file" class="post-image-upload" accept="image/*" onchange="handlePostImageUpload(event)">
+                    </div>
+
+                    <div class="cta-button ${state.sponsored ? 'show' : ''}" style="border-radius: 20px;">${state.cta}</div>
+
+                    <div class="engagement-bar" style="padding: 8px 16px 4px;">
+                        <div class="reactions-count">
+                            <div class="linkedin-reactions">
+                                ${icons.liLike}
+                                ${icons.liCelebrate}
+                                ${icons.liLove}
+                            </div>
+                            <span style="margin-left: 4px;">${formatNumber(state.likes, 'linkedin')}</span>
+                        </div>
+                        <div class="comments-shares">
+                            <span>${formatNumber(state.comments, 'linkedin')} comments</span>
+                            <span>•</span>
+                            <span>${formatNumber(state.shares, 'linkedin')} reposts</span>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <div class="action-btn">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19.46 11l-3.91-3.91a7 7 0 1 0-1.69 10.55l3.66 3.66a1 1 0 0 0 1.41 0l.53-.53a1 1 0 0 0 0-1.41l-3.66-3.66A7 7 0 0 0 19.46 11zM7 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" transform="scale(0.8) translate(2,2)"/><path d="M7.5 6.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0zm10.06 3.566c.14.09.266.2.378.322A2.21 2.21 0 0 1 18.5 12c0 .334-.074.652-.206.936a2.137 2.137 0 0 1 .004 1.985c.131.284.203.6.202.936a2.2 2.2 0 0 1-.555 1.46 1.586 1.586 0 0 1-.503 1.59c-.37.32-.854.478-1.442.478h-2.5a6.728 6.728 0 0 1-2.407-.454A5.673 5.673 0 0 1 10 18.39V12.5a.5.5 0 0 1 .5-.5c.157 0 .306-.032.442-.09A2.206 2.206 0 0 0 12.5 9.5V7.25a1.25 1.25 0 1 1 2.5 0V10c0 .184.1.35.256.437z" transform="translate(-1.5, -1)"/></svg>
+                            Like
+                        </div>
+                        <div class="action-btn">${icons.comment} Comment</div>
+                        <div class="action-btn">${icons.repost} Repost</div>
+                        <div class="action-btn">${icons.send} Send</div>
+                    </div>
+
+                    <div class="comments-section">
+                        ${renderLinkedInComments()}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ============================================
+           COMMENT RENDERING HELPERS
+           ============================================ */
+        function renderComments(platform) {
+            const comment1Avatar = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect fill="#9b59b6" width="32" height="32"/><circle cx="16" cy="13" r="6" fill="#fff" opacity="0.3"/><ellipse cx="16" cy="28" rx="10" ry="8" fill="#fff" opacity="0.3"/></svg>');
+            const comment2Avatar = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect fill="#3498db" width="32" height="32"/><circle cx="16" cy="13" r="6" fill="#fff" opacity="0.3"/><ellipse cx="16" cy="28" rx="10" ry="8" fill="#fff" opacity="0.3"/></svg>');
+
+            return `
+                <div class="comment">
+                    <img src="${comment1Avatar}" alt="Commenter" class="comment-avatar">
+                    <div class="comment-content">
+                        <div class="comment-bubble">
+                            <div class="comment-username" contenteditable="true" onblur="state.comment1Username = this.textContent">${state.comment1Username}</div>
+                            <div class="comment-text" contenteditable="true" onblur="state.comment1Text = this.textContent">${state.comment1Text}</div>
+                        </div>
+                        <div class="comment-meta">Like · Reply · 1m</div>
+                    </div>
+                </div>
+                <div class="comment">
+                    <img src="${comment2Avatar}" alt="Commenter" class="comment-avatar">
+                    <div class="comment-content">
+                        <div class="comment-bubble">
+                            <div class="comment-username" contenteditable="true" onblur="state.comment2Username = this.textContent">${state.comment2Username}</div>
+                            <div class="comment-text" contenteditable="true" onblur="state.comment2Text = this.textContent">${state.comment2Text}</div>
+                        </div>
+                        <div class="comment-meta">Like · Reply · Just now</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderInstagramComments() {
+            return `
+                <div style="padding: 4px 0;">
+                    <span style="font-weight: 600; font-size: 14px;" contenteditable="true" onblur="state.comment1Username = this.textContent">${state.comment1Username}</span>
+                    <span style="font-size: 14px;" contenteditable="true" onblur="state.comment1Text = this.textContent"> ${state.comment1Text}</span>
+                </div>
+                <div style="padding: 4px 0;">
+                    <span style="font-weight: 600; font-size: 14px;" contenteditable="true" onblur="state.comment2Username = this.textContent">${state.comment2Username}</span>
+                    <span style="font-size: 14px;" contenteditable="true" onblur="state.comment2Text = this.textContent"> ${state.comment2Text}</span>
+                </div>
+            `;
+        }
+
+        function renderLinkedInComments() {
+            const comment1Avatar = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect fill="#0A66C2" width="32" height="32"/><circle cx="16" cy="13" r="6" fill="#fff" opacity="0.3"/><ellipse cx="16" cy="28" rx="10" ry="8" fill="#fff" opacity="0.3"/></svg>');
+
+            return `
+                <div class="comment" style="padding: 12px 0;">
+                    <img src="${comment1Avatar}" alt="Commenter" class="comment-avatar" style="width: 40px; height: 40px;">
+                    <div class="comment-content">
+                        <div style="background: rgba(128,128,128,0.1); padding: 12px; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <div>
+                                    <span class="comment-username" style="font-size: 14px;" contenteditable="true" onblur="state.comment1Username = this.textContent">${state.comment1Username}</span>
+                                    <span style="font-size: 12px; opacity: 0.6;"> • 1st</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 12px; opacity: 0.6; margin-bottom: 8px;">Product Designer</div>
+                            <div class="comment-text" style="font-size: 14px;" contenteditable="true" onblur="state.comment1Text = this.textContent">${state.comment1Text}</div>
+                        </div>
+                        <div class="comment-meta" style="padding-left: 0; margin-top: 8px;">Like · Reply · 1m</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ============================================
+           MAIN RENDER FUNCTION
+           ============================================ */
+        function render() {
+            const phoneScreen = document.getElementById('phoneScreen');
+
+            // Update phone screen class for theming
+            const mode = state.darkMode ? 'dark' : 'light';
+            const platformPrefix = {
+                'facebook': 'fb',
+                'instagram': 'ig',
+                'instagram-reel': 'ig',
+                'youtube': 'yt',
+                'youtube-short': 'yt',
+                'tiktok': 'tt',
+                'linkedin': 'li'
+            }[state.platform];
+
+            phoneScreen.className = `phone-screen ${platformPrefix}-${mode}`;
+
+            // Render appropriate template
+            let content;
+            switch(state.platform) {
+                case 'facebook':
+                    content = renderFacebookPost();
+                    break;
+                case 'instagram':
+                    content = renderInstagramPost();
+                    break;
+                case 'instagram-reel':
+                    content = renderInstagramReel();
+                    break;
+                case 'youtube-short':
+                    content = renderYouTubeShort();
+                    break;
+                case 'youtube':
+                    content = renderYouTubePost();
+                    break;
+                case 'tiktok':
+                    content = renderTikTokPost();
+                    break;
+                case 'linkedin':
+                    content = renderLinkedInPost();
+                    break;
+                default:
+                    content = renderFacebookPost();
+            }
+
+            phoneScreen.innerHTML = content;
+
+            // Update sidebar visibility based on platform
+            const videoOptionsTitle = document.getElementById('videoOptionsTitle');
+            const durationGroup = document.getElementById('durationGroup');
+            const isVideo = isVerticalVideo(state.platform) || state.platform === 'youtube';
+
+            videoOptionsTitle.style.display = isVideo ? 'block' : 'none';
+            durationGroup.style.display = isVideo ? 'block' : 'none';
+        }
+
+        /* ============================================
+           FILE UPLOAD HANDLERS
+           ============================================ */
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    state.avatarSrc = e.target.result;
+                    render();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handlePostImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    // Auto-crop to platform aspect ratio
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+
+                        const targetRatio = aspectRatios[state.platform];
+                        const imgRatio = img.width / img.height;
+
+                        let sourceX = 0, sourceY = 0, sourceWidth = img.width, sourceHeight = img.height;
+
+                        if (imgRatio > targetRatio) {
+                            // Image is wider, crop sides
+                            sourceWidth = img.height * targetRatio;
+                            sourceX = (img.width - sourceWidth) / 2;
+                        } else {
+                            // Image is taller, crop top/bottom
+                            sourceHeight = img.width / targetRatio;
+                            sourceY = (img.height - sourceHeight) / 2;
+                        }
+
+                        // Set canvas size (max 1080px width for performance)
+                        const maxWidth = 1080;
+                        canvas.width = Math.min(sourceWidth, maxWidth);
+                        canvas.height = canvas.width / targetRatio;
+
+                        ctx.drawImage(img, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, canvas.width, canvas.height);
+
+                        state.postImageSrc = canvas.toDataURL('image/jpeg', 0.9);
+                        render();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        /* ============================================
+           EVENT LISTENERS - SIDEBAR CONTROLS
+           ============================================ */
+        document.getElementById('platformSelect').addEventListener('change', (e) => {
+            state.platform = e.target.value;
+            state.postImageSrc = null; // Reset image when platform changes for proper aspect ratio
+            render();
+        });
+
+        document.getElementById('darkModeToggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            state.darkMode = this.classList.contains('active');
+            render();
+        });
+
+        document.getElementById('verifiedToggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            state.verified = this.classList.contains('active');
+            render();
+        });
+
+        document.getElementById('sponsoredToggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            state.sponsored = this.classList.contains('active');
+            document.getElementById('ctaGroup').style.display = state.sponsored ? 'block' : 'none';
+            render();
+        });
+
+        document.getElementById('ctaSelect').addEventListener('change', (e) => {
+            state.cta = e.target.value;
+            render();
+        });
+
+        document.getElementById('usernameInput').addEventListener('input', (e) => {
+            state.username = e.target.value;
+            render();
+        });
+
+        document.getElementById('avatarUpload').addEventListener('change', handleAvatarUpload);
+        document.getElementById('postImageUpload').addEventListener('change', handlePostImageUpload);
+
+        document.getElementById('likesInput').addEventListener('input', (e) => {
+            state.likes = parseInt(e.target.value) || 0;
+            render();
+        });
+
+        document.getElementById('commentsInput').addEventListener('input', (e) => {
+            state.comments = parseInt(e.target.value) || 0;
+            render();
+        });
+
+        document.getElementById('sharesInput').addEventListener('input', (e) => {
+            state.shares = parseInt(e.target.value) || 0;
+            render();
+        });
+
+        document.getElementById('durationInput').addEventListener('input', (e) => {
+            state.duration = parseInt(e.target.value) || 15;
+            render();
+        });
+
+        /* ============================================
+           INITIALIZE
+           ============================================ */
+        render();
+    </script>
+</body>
+</html>
